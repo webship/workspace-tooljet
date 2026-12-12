@@ -5,7 +5,7 @@ parser.add_argument('PROJECT_NAME',
                     help='The ToolJet project in this workspace.')
 parser.add_argument('-e', '--exec',
                     default="_none_",
-                    help='A command run in the site\'s container, in its server folder (/app/server). A value that starts with a dash is joined to the flag with =. Example: --exec "npm run db:migrate:prod" or --exec "node --version"')
+                    help='A command run in the site\'s container, in its server folder (/app/server). Example: --exec "npm run db:migrate:prod" or --exec "node --version"')
 parser.add_argument('--restart',
                     action='store_true',
                     default=False,

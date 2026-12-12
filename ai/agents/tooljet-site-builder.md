@@ -54,7 +54,7 @@ browser shows its setup page.
 ```bash
 bash cmd-tools-tooljet-cli.sh mysite                                  # what the site is: release, addresses, accounts
 bash cmd-tools-tooljet-cli.sh mysite --exec "npm run db:migrate:prod"  # a command in the site's container (/app/server)
-bash cmd-tools-tooljet-cli.sh mysite --exec="--version"               # a value that starts with a dash: joined with =
+bash cmd-tools-tooljet-cli.sh mysite --exec "node --version"          # the Node.js of the site's server
 bash cmd-tools-tooljet-cli.sh mysite --restart                        # restart the project and wait for the site
 bash cmd-tools-tooljet-cli.sh mysite --logs                           # the end of the site's log
 bash cmd-tools-tooljet-cli.sh mysite --counts                         # what the site holds: workspaces, apps, users

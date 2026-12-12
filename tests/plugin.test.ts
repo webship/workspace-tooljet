@@ -93,11 +93,10 @@ test('the functions carry the names the core\'s tools look for, and build the si
   assert.doesNotMatch(src, /ddev stop -y/, 'ddev stop takes no -y');
 });
 
-test('the help of --exec says how to give a value that starts with a dash: joined to the flag with =', () => {
-  // Python's argument parser takes a value that starts with a dash for an option: --exec "--version" stops the tool.
-  assert.match(read('scripts/args/arg-tooljet-cli.sh'), /A value that starts with a dash is joined to the flag with =\./);
-  assert.ok(read('README.md').includes('--exec="--version"'), 'the README shows it');
-  assert.ok(read('ai/agents/tooljet-site-builder.md').includes('--exec="--version"'), 'the site-builder agent shows it');
+test('the help of --exec says the command runs in the site\'s server folder, with an example', () => {
+  assert.match(read('scripts/args/arg-tooljet-cli.sh'), /in its server folder \(\/app\/server\)\. Example: --exec "npm run db:migrate:prod"/);
+  assert.ok(read('README.md').includes('--exec "node --version"'), 'the README shows it');
+  assert.ok(read('ai/agents/tooljet-site-builder.md').includes('--exec "node --version"'), 'the site-builder agent shows it');
 });
 
 test('the site script is the step pack\'s: the setup, the accounts, the counts and the tidy, through the site\'s own API', () => {

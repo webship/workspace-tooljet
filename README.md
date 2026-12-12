@@ -138,7 +138,7 @@ time on a machine others use.
 ```bash
 bash cmd-tools-tooljet-cli.sh tooljetsite                                    # release, addresses, accounts
 bash cmd-tools-tooljet-cli.sh tooljetsite --exec "npm run db:migrate:prod"   # a command in the site's container (/app/server)
-bash cmd-tools-tooljet-cli.sh tooljetsite --exec="--version"                 # a value that starts with a dash: joined with =
+bash cmd-tools-tooljet-cli.sh tooljetsite --exec "node --version"           # the Node.js of the site's server
 bash cmd-tools-tooljet-cli.sh tooljetsite --restart                          # restart the project and wait for the site
 bash cmd-tools-tooljet-cli.sh tooljetsite --logs                             # the end of the site's log
 bash cmd-tools-tooljet-cli.sh tooljetsite --counts                           # what the site holds: workspaces, apps, users
@@ -148,8 +148,7 @@ bash cmd-tools-tooljet-cli.sh tooljetsite --cancel-users                     # a
 ```
 
 `--exec` runs in the site's container, in its server folder (`/app/server`): its npm scripts (the migrations, for
-one) and any command of the image. A value of `--exec` that starts with a dash is joined to the flag with `=`, or the
-tool takes it for an option of its own.
+one) and any command of the image. Quote the whole command.
 
 ### The default accounts
 
