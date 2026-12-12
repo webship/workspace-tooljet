@@ -1,0 +1,12 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos):",
+  "\"` runs a command in the site's container (its server's npm scripts),": "\"` يشغّل أمرًا في حاوية الموقع (سكربتات npm لخادمه)،",
+  "` says what the site is; `--exec \"": "` يبيّن ماهية الموقع؛ و`--exec \"",
+  "` sets up webship-js with the ToolJet step pack; `--run` runs the suite.": "` يُعدّ webship-js مع حزمة خطوات ToolJet؛ و`--run` يشغّل مجموعة الاختبارات.",
+  "`bash cmd-tooljet-project.sh": "`bash cmd-tooljet-project.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-tooljet-cli.sh": "`bash cmd-tools-tooljet-cli.sh",
+  "as a service of a generic DDEV project capped at 3 GB (it uses about 0.7 GB; the image is about 6 GB on disk), with its data in the project's PostgreSQL, at https://": "خدمةً في مشروع DDEV عام بسقف 3 غيغابايت (يستخدم نحو 0.7 غيغابايت؛ والصورة نحو 6 غيغابايت على القرص)، وبياناته في PostgreSQL المشروع، على https://",
+  "ToolJet": "ToolJet",
+  "A builder for ToolJet sites (the Community Edition) with the default accounts and a test app, and a tool that runs commands in the site's container": "منشئ لمواقع ToolJet (إصدار المجتمع) مع الحسابات الافتراضية وتطبيق اختبار، وأداة تشغّل الأوامر في حاوية الموقع"
+}

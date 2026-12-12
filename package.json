@@ -1,0 +1,112 @@
+{
+  "name": "@webship.co/workspace-tooljet",
+  "version": "1.0.0",
+  "description": "ToolJet for Webship Workspace: the builder (`cmd-tooljet-project.sh`, a site of the low-code app builder's Community Edition from its official image at the current long-term release, as a service of the project capped at 3 GB with its data in the project's PostgreSQL, with its first account, the default accounts in the workspace Webship in their roles, and the test app Webship Orders, made through the site's own setup and invitation API) and the CLI tool that runs commands in the site's container in every sites folder, the default accounts, the ToolJet step pack wired into the testing setup, and its AI items in their folders: two agents, a skill, a command and two prompts.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "funding": {
+    "type": "individual",
+    "url": "https://webship.co/sponsor"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-tooljet.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md",
+    "i18n"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "i18n": "node ${WORKSPACE_APP:-node_modules/@webship.co/workspace/core/workspace-app}/i18n-extract.mts --dir ."
+  },
+  "workspacePlugin": {
+    "name": "tooljet",
+    "label": "ToolJet",
+    "summary": "A builder for ToolJet sites (the Community Edition) with the default accounts and a test app, and a tool that runs commands in the site's container",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-tooljet-project.sh",
+        "commands/cmd-tools-tooljet-cli.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-tooljet.sh"
+      ],
+      "args": [
+        "scripts/args/arg-tooljet.sh",
+        "scripts/args/arg-tooljet-cli.sh"
+      ],
+      "machine": [
+        "scripts/app/tooljet-site.py",
+        "scripts/app/webship-orders.json",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/tooljet-site-builder.md",
+        "ai/agents/tooljet-tester.md"
+      ],
+      "skills": [
+        "ai/skills/tooljet-scenarios"
+      ],
+      "commands": [
+        "ai/commands/tooljet-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/tooljet-build-and-test.md",
+        "ai/prompts/tooljet-scenarios-for-an-area.md"
+      ]
+    },
+    "features": [
+      "features/tooljet.feature"
+    ],
+    "translations": {
+      "ar": "i18n/ar.json"
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.14",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
