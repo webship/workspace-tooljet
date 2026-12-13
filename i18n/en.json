@@ -1,0 +1,10 @@
+[
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos):",
+  "\"` runs a command in the site's container (its server's npm scripts),",
+  "` says what the site is; `--exec \"",
+  "` sets up webship-js with the ToolJet step pack; `--run` runs the suite.",
+  "`bash cmd-tooljet-project.sh",
+  "`bash cmd-tools-testing.sh",
+  "`bash cmd-tools-tooljet-cli.sh",
+  "as a service of a generic DDEV project capped at 3 GB (it uses about 0.7 GB; the image is about 6 GB on disk), with its data in the project's PostgreSQL, at https://"
+]
