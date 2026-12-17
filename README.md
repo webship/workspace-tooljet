@@ -1,5 +1,9 @@
 # @webship.co/workspace-tooljet
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-tooljet) · [GitHub](https://github.com/webship/workspace-tooljet) · [Issues](https://github.com/webship/workspace-tooljet/issues) · [Releases](https://github.com/webship/workspace-tooljet/releases) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 ToolJet for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a real site
 of the open-source low-code app builder in containers (its Community Edition from the official image
 `tooljet/tooljet-ce`, at the current long-term release, as a service of the project, with its data in the project's
@@ -17,7 +21,7 @@ It is made from the reference platform plugin, `@webship.co/workspace-wordpress`
 Keycloak plugin runs its server: a generic project with the platform's official image as a service, behind the
 project's web server, with the project's PostgreSQL as its database.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -26,6 +30,8 @@ bash core/scripts/plugins.sh --activate tooljet --with-needs                    
 bash core/scripts/plugins.sh --install tooljet                                      # commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure tooljet                                    # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require tooljet --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page. `--install` is idempotent.
 `--uninstall` removes what it placed; an AI item you edited stays. `--remove tooljet` then takes the package out of
@@ -105,6 +111,18 @@ for it. The plugin keeps the shape of the reference and changes only this:
 
 No public domain, no hosted service, no paid edition, licence key or trial, and no account anywhere: the site answers
 at `https://<name>.ddev.site` through the container tool's router.
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of ToolJet (the build makes them with its own tools).
+
+| User | Role in ToolJet | What they can do |
+| --- | --- | --- |
+| `administrator` | Admin | Workspace, users, everything |
+| `builder` | Builder | Builds and releases apps |
+| `enduser` | End-user | Uses released apps |
+
+Roles as ToolJet documents them: https://docs.tooljet.com/docs/user-management/role-based-access/user-roles
 
 ## The commands
 
